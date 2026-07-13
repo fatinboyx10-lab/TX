@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Title 101 - Music Space</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #0F172A; /* Dark theme for a studio vibe */
+            color: #F8FAFC;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #38BDF8; /* Accent light blue */
+        }
+
+        header p {
+            color: #94A3B8;
+        }
+
+        /* Player & Song Info Card */
+        .player-card {
+            background-color: #1E293B;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .song-details h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .song-details h3 {
+            font-size: 1.1rem;
+            color: #38BDF8;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        /* Interaction Buttons */
+        .actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .like-btn {
+            background-color: #ef4444; /* Red like button */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .like-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Lyrics Box */
+        .lyrics-section {
+            background-color: #1E293B;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .lyrics-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #38BDF8;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 5px;
+        }
+
+        .lyrics-content {
+            white-space: pre-line; /* Preserves line breaks from the lyrics */
+            color: #CBD5E1;
+            font-size: 1.05rem;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background-color: #1E293B;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .comments-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #38BDF8;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .comment-form input, .comment-form textarea {
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .comment-form input:focus, .comment-form textarea:focus {
+            outline: 2px solid #38BDF8;
+        }
+
+        .submit-btn {
+            background-color: #38BDF8;
+            color: #0F172A;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #7DD3FC;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .comment-card {
+            background-color: #0F172A;
+            border-left: 4px solid #38BDF8;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #38BDF8;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .comment-text {
+            color: #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>My Music Space</h1>
+            <p>Listen, read, and share your thoughts anonymously.</p>
+        </header>
+
+        <main class="player-card">
+            <div class="song-details">
+                <h2>Title 101</h2>
+                <h3>By Instrumental Vibe</h3>
+            </div>
+            
+            <audio controls>
+                <source src="101.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
+            <div class="actions">
+                <button class="like-btn" id="likeButton">❤️ Like (<span id="likeCount">0</span>)</button>
+            </div>
+        </main>
+
+        <section class="lyrics-section">
+            <h4>Song Lyrics</h4>
+            <div class="lyrics-content">
+                [Verse 1]
+                Type or paste your verse one lyrics directly here.
+                Lines will break automatically just like you type them.
+
+                [Chorus]
+                This is the chorus section of your track.
+                Feel free to change these words to match your song.
+
+                [Verse 2]
+                Add your second verse details right inside this box.
+                Enjoy sharing your creation with the world!
+            </div>
+        </section>
+
+        <section class="comments-section">
+            <h4>Community Board</h4>
+            
+            <form class="comment-form" id="commentForm">
+                <input type="text" id="authorInput" placeholder="Your Display Name (e.g., Guest, Anonymous)" required>
+                <textarea id="textInput" rows="3" placeholder="Write a comment..." required></textarea>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+
+            <div class="comments-list" id="commentsList">
+                <div class="comment-card">
+                    <div class="comment-author">NightOwl</div>
+                    <div class="comment-text">This beat is incredibly smooth. Loving the mix!</div>
+                </div>
+                <div class="comment-card">
+                    <div class="comment-author">Anonymous</div>
+                    <div class="comment-text">Thanks for putting this out without making us log in. Awesome space.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- 1. Infinite Clicker Like Functionality ---
+        let count = 0;
+        const likeButton = document.getElementById('likeButton');
+        const likeCount = document.getElementById('likeCount');
+
+        likeButton.addEventListener('click', () => {
+            count++;
+            likeCount.textContent = count;
+        });
+
+        // --- 2. Dynamic Live Comment Form Injection ---
+        const commentForm = document.getElementById('commentForm');
+        const commentsList = document.getElementById('commentsList');
+        const authorInput = document.getElementById('authorInput');
+        const textInput = document.getElementById('textInput');
+
+        commentForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Stop page refresh
+
+            // Capture target data fields
+            const name = authorInput.value.trim();
+            const message = textInput.value.trim();
+
+            // Create new DOM markup container elements programmatically
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-card';
+
+            const authorDiv = document.createElement('div');
+            authorDiv.className = 'comment-author';
+            authorDiv.textContent = name;
+
+            const textDiv = document.createElement('div');
+            textDiv.className = 'comment-text';
+            textDiv.textContent = message;
+
+            // Assemble and append the comment element onto the list
+            newComment.appendChild(authorDiv);
+            newComment.appendChild(textDiv);
+            commentsList.insertBefore(newComment, commentsList.firstChild);
+
+            // Clear text entry fields for next input loop
+            textInput.value = '';
+        });
+    </script>
+</body>
+</html>
